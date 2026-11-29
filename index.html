@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d13">
+  <meta name="description" content="Adaptive Hashing Encryption (AHE) — independent cryptographic systems research exploring modular encryption workflows, post-quantum integration and cryptographic agility.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AHE — Adaptive Hashing Encryption">
+  <meta property="og:description" content="Independent research into modular encryption workflows, post-quantum integration and cryptographic agility.">
+  <title>AHE — Adaptive Hashing Encryption</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d13;
+      --panel: #101720;
+      --panel-2: #141f2b;
+      --line: rgba(190, 211, 226, .13);
+      --text: #edf4f7;
+      --muted: #9aabb7;
+      --soft: #718391;
+      --mint: #8df0c2;
+      --cyan: #80d8ed;
+      --amber: #f0c77b;
+      --red: #ff9d9d;
+      --max: 1160px;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 0%, rgba(55, 125, 133, .16), transparent 34rem),
+        radial-gradient(ellipse at 8% 18%, rgba(80, 112, 153, .12), transparent 28rem),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 13, 19, .84);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; letter-spacing: .08em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid rgba(141, 240, 194, .5); border-radius: 10px;
+      color: var(--mint); font-size: 12px; letter-spacing: -.04em;
+      box-shadow: 0 0 24px rgba(141, 240, 194, .08);
+    }
+    .brand small { display: block; color: var(--soft); font-size: 9px; letter-spacing: .17em; font-weight: 650; margin-top: -4px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--mint); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid rgba(141, 240, 194, .4); border-radius: 999px;
+      padding: 11px 17px; color: var(--mint); background: rgba(141, 240, 194, .07);
+      text-decoration: none; font-size: 13px; font-weight: 700; transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: rgba(141, 240, 194, .14); transform: translateY(-1px); }
+    .button.primary { background: var(--mint); color: #07120d; border-color: var(--mint); }
+    .button.primary:hover { background: #a8f6d1; }
+    .button.secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 11px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--mint); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px rgba(141,240,194,.8); }
+    .hero { padding: 104px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 64px; align-items: center; }
+    h1 { max-width: 760px; margin: 20px 0 22px; font-size: clamp(42px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 760; }
+    h1 span { color: var(--mint); }
+    .lead { max-width: 670px; color: #b7c5ce; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .microcopy { margin-top: 18px; color: var(--soft); font-size: 12px; }
+    .signal-card {
+      position: relative; overflow: hidden; padding: 26px; min-height: 350px;
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(21,34,45,.92), rgba(11,17,25,.92));
+      box-shadow: 0 24px 90px rgba(0,0,0,.24);
+    }
+    .signal-card:before {
+      content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -110px;
+      border: 1px solid rgba(128,216,237,.22); border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(128,216,237,.025), 0 0 0 58px rgba(128,216,237,.02);
+    }
+    .signal-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; position: relative; }
+    .signal-label { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 750; }
+    .status-pill { border: 1px solid rgba(240,199,123,.35); color: var(--amber); border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+    .orbital { height: 190px; display: grid; place-items: center; position: relative; margin: 14px 0 8px; }
+    .orbit { position: absolute; width: 168px; height: 168px; border: 1px solid rgba(128,216,237,.25); border-radius: 50%; transform: rotate(-28deg) scaleY(.56); }
+    .orbit.two { width: 220px; height: 220px; border-color: rgba(141,240,194,.22); transform: rotate(34deg) scaleY(.56); }
+    .orbit.three { width: 270px; height: 270px; border-color: rgba(128,216,237,.12); transform: rotate(90deg) scaleY(.56); }
+    .core-mark { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid rgba(141,240,194,.55); border-radius: 24px; background: rgba(141,240,194,.08); color: var(--mint); font-weight: 850; letter-spacing: -.08em; font-size: 22px; box-shadow: 0 0 48px rgba(141,240,194,.12); z-index: 2; }
+    .signal-foot { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); font-size: 11px; border-top: 1px solid var(--line); padding-top: 15px; }
+    .notice {
+      border: 1px solid rgba(240,199,123,.24); border-left: 3px solid var(--amber);
+      border-radius: 12px; padding: 15px 18px; background: rgba(240,199,123,.055);
+      color: #d8c8a8; font-size: 13px;
+    }
+    .notice strong { color: #f3dba9; }
+    .section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 760px; margin-bottom: 34px; }
+    .kicker { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 12px 0 13px; font-size: clamp(29px, 4vw, 43px); line-height: 1.12; letter-spacing: -.04em; }
+    .section-intro { color: var(--muted); font-size: 16px; max-width: 720px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 23px; background: linear-gradient(145deg, rgba(19,29,40,.8), rgba(13,19,27,.78)); }
+    .card-index { color: var(--mint); font-size: 11px; letter-spacing: .12em; font-weight: 800; }
+    .card h3 { margin: 12px 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .architecture { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; margin-top: 28px; }
+    .stage { position: relative; min-height: 130px; border: 1px solid var(--line); border-radius: 14px; padding: 16px 13px; background: rgba(16,23,32,.8); }
+    .stage:not(:last-child):after { content: "→"; position: absolute; right: -12px; top: 48%; color: var(--mint); font-size: 16px; z-index: 2; }
+    .stage small { color: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 750; }
+    .stage strong { display: block; margin: 9px 0 5px; font-size: 14px; }
+    .stage span { color: var(--muted); font-size: 11px; line-height: 1.45; display: block; }
+    .architecture-note { color: var(--soft); font-size: 12px; margin-top: 13px; }
+    .status-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(16,23,32,.55); }
+    .status-table th, .status-table td { text-align: left; padding: 15px 17px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+    .status-table th { color: var(--soft); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; background: rgba(255,255,255,.025); }
+    .status-table tr:last-child td { border-bottom: 0; }
+    .status-table td:first-child { font-weight: 700; min-width: 190px; }
+    .state { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 11px; font-weight: 750; }
+    .state:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .state.present { color: var(--mint); }
+    .state.review { color: var(--amber); }
+    .state.pending { color: var(--cyan); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .code-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #080d13; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .copy { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.04); border-radius: 7px; padding: 5px 9px; font-size: 10px; cursor: pointer; }
+    .copy:hover { border-color: rgba(141,240,194,.45); color: var(--mint); }
+    pre { margin: 0; padding: 19px; overflow-x: auto; color: #d8e7ed; font: 12px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    code .comment { color: #81939f; }
+    .api-list { display: grid; gap: 10px; margin-top: 20px; }
+    .api-row { display: grid; grid-template-columns: 62px 110px 1fr; gap: 13px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.02); }
+    .method { font-size: 10px; font-weight: 850; letter-spacing: .08em; color: var(--mint); }
+    .endpoint { font: 12px ui-monospace, monospace; color: var(--text); }
+    .api-desc { color: var(--muted); font-size: 12px; }
+    .principles { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .principle { display: flex; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.02); }
+    .principle b { display: block; font-size: 13px; margin-bottom: 3px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 12px; }
+    .number { flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--mint); background: rgba(141,240,194,.09); font-size: 11px; font-weight: 800; }
+    .cta-panel { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border: 1px solid rgba(141,240,194,.2); border-radius: 22px; background: linear-gradient(110deg, rgba(141,240,194,.09), rgba(128,216,237,.035)); }
+    .cta-panel h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 8px; }
+    .cta-panel p { color: var(--muted); margin: 0; font-size: 13px; max-width: 650px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 38px; color: var(--soft); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--mint); }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .signal-card { max-width: 560px; }
+      .architecture { grid-template-columns: repeat(2,1fr); }
+      .stage:not(:last-child):after { display: none; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; flex-direction: column; align-items: flex-start; background: rgba(9,13,19,.98); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .hero { padding: 72px 0 58px; }
+      .signal-card { min-height: 310px; padding: 20px; }
+      .grid-3, .split, .principles { grid-template-columns: 1fr; }
+      .architecture { grid-template-columns: 1fr; }
+      .stage { min-height: 0; }
+      .status-table { display: block; overflow-x: auto; }
+      .api-row { grid-template-columns: 50px 90px 1fr; gap: 8px; }
+      .cta-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .section { padding: 62px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="AHE home">
+        <span class="brand-mark">AHE</span>
+        <span>ADAPTIVE HASHING ENCRYPTION<small>INDEPENDENT CRYPTOGRAPHIC RESEARCH</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#api">API</a>
+        <a href="#validation">Validation</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">Inspect source ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Independent research · Engineering prototype</div>
+          <h1>Cryptographic systems for <span>the transition ahead.</span></h1>
+          <p class="lead">Adaptive Hashing Encryption (AHE) is an independent research and engineering effort exploring modular encryption workflows, post-quantum cryptographic integration and the practical challenge of building systems that can evolve as cryptographic requirements change.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#research">Explore the research <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">View source repository ↗</a>
+          </div>
+          <p class="microcopy">Research prototype. Not independently audited. Not approved for protecting production or sensitive data.</p>
+        </div>
+        <aside class="signal-card" aria-label="AHE research status">
+          <div class="signal-head">
+            <span class="signal-label">AHE / research profile</span>
+            <span class="status-pill">Validation in progress</span>
+          </div>
+          <div class="orbital" aria-hidden="true">
+            <span class="orbit"></span><span class="orbit two"></span><span class="orbit three"></span>
+            <span class="core-mark">AHE</span>
+          </div>
+          <div class="signal-foot">
+            <span>MODULAR CRYPTOGRAPHIC WORKFLOWS</span>
+            <span>RESEARCH BUILD</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Research status notice">
+      <div class="notice"><strong>Technical status:</strong> the repository contains an experimental AES-GCM and liboqs-based workflow. The current KEM key-establishment and API response paths require correction and independent testing. The public site therefore presents the research and source evidence; it does not expose a live encryption playground.</div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">01 / Research focus</div>
+          <h2>Beyond an algorithm. Toward an adaptable system.</h2>
+          <p class="section-intro">AHE investigates how cryptographic components can be composed, inspected and evolved within a software system. The research emphasis is on integration, key lifecycle design, migration paths and verifiable engineering—not on claiming a new standard or a proven replacement for established cryptography.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-index">01 — MODULARITY</span>
+            <h3>Composable cryptographic components</h3>
+            <p>Separate encryption, key derivation, post-quantum integration, storage and service interfaces so that components can be examined and changed independently.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">02 — MIGRATION</span>
+            <h3>Post-quantum integration research</h3>
+            <p>Explore how post-quantum key-establishment mechanisms can be incorporated into application workflows, with standards alignment and interoperability treated as explicit validation tasks.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">03 — OBSERVABILITY</span>
+            <h3>Inspectable security workflows</h3>
+            <p>Expose the stages, metadata and operational decisions of an encryption workflow so that implementation behaviour can be tested and reviewed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">02 / System architecture</div>
+          <h2>A pipeline designed to be examined.</h2>
+          <p class="section-intro">The following is the intended research workflow. It is an architectural view, not a claim that every stage is currently correct, interoperable or production-ready.</p>
+        </div>
+        <div class="architecture" role="list" aria-label="Intended AHE workflow">
+          <div class="stage" role="listitem"><small>01 / Input</small><strong>Application data</strong><span>Message and caller-supplied context</span></div>
+          <div class="stage" role="listitem"><small>02 / Analysis</small><strong>Input diagnostics</strong><span>Experimental entropy measurement and anomaly heuristics</span></div>
+          <div class="stage" role="listitem"><small>03 / Key setup</small><strong>PQC integration</strong><span>KEM negotiation and shared-secret establishment — under correction</span></div>
+          <div class="stage" role="listitem"><small>04 / Protection</small><strong>Key derivation + AEAD</strong><span>Key schedule and AES-GCM authenticated encryption</span></div>
+          <div class="stage" role="listitem"><small>05 / Output</small><strong>Protected payload</strong><span>Ciphertext and associated metadata for later recovery</span></div>
+        </div>
+        <p class="architecture-note">Entropy and anomaly indicators are experimental diagnostics; they are not substitutes for cryptographic security controls or a validated threat detector.</p>
+      </div>
+    </section>
+
+    <section class="section" id="implementation">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">03 / Implementation evidence</div>
+          <h2>What exists, what is being verified.</h2>
+          <p class="section-intro">This status ledger distinguishes source-level implementation from properties that still need functional, security and interoperability evidence.</p>
+        </div>
+        <table class="status-table">
+          <thead><tr><th>Component</th><th>Repository evidence</th><th>Current assessment</th></tr></thead>
+          <tbody>
+            <tr><td>AES-GCM</td><td>Encryption and authenticated decryption routines in the core module.</td><td><span class="state present">Present in source</span></td></tr>
+            <tr><td>PBKDF2 metadata protection</td><td>Salted key derivation and AES-GCM protection for metadata.</td><td><span class="state present">Present in source</span></td></tr>
+            <tr><td>SHA3-512 key derivation</td><td>Custom derivation routine currently combines password and KEM-related public values.</td><td><span class="state review">Requires redesign and review</span></td></tr>
+            <tr><td>liboqs KEM integration</td><td>Experimental key encapsulation calls and algorithm selection.</td><td><span class="state review">Key agreement path is incorrect</span></td></tr>
+            <tr><td>Entropy diagnostics</td><td>Byte-frequency entropy calculation and heuristic flags.</td><td><span class="state present">Present; heuristic only</span></td></tr>
+            <tr><td>FastAPI interface</td><td>Health, encrypt and decrypt route definitions with Pydantic schemas.</td><td><span class="state review">Contract and runtime tests required</span></td></tr>
+            <tr><td>Standards alignment</td><td>NIST ML-KEM (FIPS 203) is a relevant reference for the PQC integration work.</td><td><span class="state pending">Compatibility not yet demonstrated</span></td></tr>
+          </tbody>
+        </table>
+        <div class="notice" style="margin-top:18px"><strong>Security boundary:</strong> source-code presence is not proof of secure construction. No claim of independent cryptographic audit, formal verification, standards certification or production readiness is made here.</div>
+      </div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">04 / Developer interface</div>
+          <h2>A small API surface. A clear integration boundary.</h2>
+          <p class="section-intro">The Python service uses FastAPI and Pydantic request models. These examples document the current interface shape for local research and review; the encrypt/decrypt flow must not be used with real secrets until the key-establishment defects and API contract are corrected.</p>
+        </div>
+        <div class="api-list">
+          <div class="api-row"><span class="method">GET</span><span class="endpoint">/health</span><span class="api-desc">Service health response.</span></div>
+          <div class="api-row"><span class="method">POST</span><span class="endpoint">/encrypt</span><span class="api-desc">Accepts a message and password in the current prototype schema.</span></div>
+          <div class="api-row"><span class="method">POST</span><span class="endpoint">/decrypt</span><span class="api-desc">Accepts a password in the current prototype schema; storage selection needs redesign.</span></div>
+        </div>
+        <div class="split" style="margin-top:18px">
+          <div class="code-card">
+            <div class="code-head"><span>LOCAL HEALTH CHECK · cURL</span><button class="copy" type="button" data-copy="curl -i http://127.0.0.1:8000/health">Copy</button></div>
+            <pre><code>curl -i http://127.0.0.1:8000/health</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>LOCAL REQUEST SHAPE · JSON</span><button class="copy" type="button" data-copy='{"message":"synthetic research sample","password":"temporary-lab-only"}'>Copy</button></div>
+            <pre><code>{
+  "message": "synthetic research sample",
+  "password": "temporary-lab-only"
+}</code></pre>
+          </div>
+        </div>
+        <p class="architecture-note">Local development only. Use synthetic test data and disposable credentials. Do not send secrets to a public or shared deployment. FastAPI's generated OpenAPI interface is available at <code>/docs</code> when the service is run locally.</p>
+      </div>
+    </section>
+
+    <section class="section" id="validation">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">05 / Validation programme</div>
+          <h2>Claims should follow evidence.</h2>
+          <p class="section-intro">The next engineering milestones are concrete and falsifiable. Each should produce an artifact that another engineer can inspect and reproduce.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><span class="number">01</span><div><b>Correct the KEM key schedule</b><p>Use the encapsulated shared secret in a reviewed KDF context; persist only the data required for decapsulation and recovery.</p></div></div>
+          <div class="principle"><span class="number">02</span><div><b>Define a versioned ciphertext envelope</b><p>Bind algorithm identifiers, KDF parameters, nonces and metadata with explicit versioning and authenticated context.</p></div></div>
+          <div class="principle"><span class="number">03</span><div><b>Build reproducible test vectors</b><p>Test round trips, tampering, wrong credentials, malformed envelopes, algorithm mismatch and storage isolation.</p></div></div>
+          <div class="principle"><span class="number">04</span><div><b>Map to current standards</b><p>Document exact algorithm names, parameter sets, library versions and interoperability results against relevant NIST standards.</p></div></div>
+          <div class="principle"><span class="number">05</span><div><b>Harden the service boundary</b><p>Remove wildcard credentialed CORS, add request limits, authentication, rate limiting, secret-safe logging and deployment controls.</p></div></div>
+          <div class="principle"><span class="number">06</span><div><b>Benchmark and invite review</b><p>Publish reproducible measurements, threat-model assumptions, known limitations and an independent review record.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="cta-panel">
+          <div>
+            <div class="kicker">Research collaboration</div>
+            <h2>Challenge the design. Strengthen the evidence.</h2>
+            <p>AHE is open to technically grounded discussion with cryptography researchers, security engineers and potential research collaborators. The most useful feedback is specific, reproducible and willing to challenge assumptions.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="button primary" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">Review the code ↗</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/tony-n-143420353/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© <span id="year">2026</span> Adaptive Hashing Encryption · Independent research prototype</span>
+      <div class="footer-links">
+        <a href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">Source</a>
+        <a href="https://github.com/hak3du" target="_blank" rel="noreferrer">GitHub profile</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy unavailable";
+        }
+        window.setTimeout(() => { button.textContent = original; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
